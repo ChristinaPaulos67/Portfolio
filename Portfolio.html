@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christina Paulos | Grade 10 STEM Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ── Reset & Variables ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg: #fdf6f0;
+            --surface: #ffffff;
+            --surface-alt: #fcf4eb;
+            --text: #1a0d2e;
+            --text-secondary: #3f2e4a;
+            --text-muted: #6b5b7a;
+            --gold: #e6b422;
+            --gold-light: #f4d35e;
+            --gold-pale: #fff7e6;
+            --silver: #8c92ac;
+            --silver-light: #b0b5c6;
+            --silver-pale: #f1f2f6;
+            --bronze: #cd7f32;
+            --bronze-light: #e6a96f;
+            --bronze-pale: #fdf0e5;
+            --primary: #6a0dad;
+            --primary-light: #9b30ff;
+            --primary-pale: #f3eaff;
+            --accent: #007f6e;
+            --accent-light: #00a995;
+            --accent-pale: #e0f7f4;
+            --rose: #d63384;
+            --rose-light: #e964a6;
+            --rose-pale: #fde8f3;
+            --navy: #1a103c;
+            --border: #e9ddcf;
+            --border-light: #f5ece3;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.14), 0 8px 20px rgba(0, 0, 0, 0.06);
+            --radius-sm: 8px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(160deg, #fdf6f0 0%, #fff5ec 50%, #fbe9e7 100%);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 248, 245, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: var(--transition);
+            padding: 0 2rem;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 248, 245, 0.98);
+            box-shadow: var(--shadow);
+        }
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        .nav-logo span {
+            color: var(--gold);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.3rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.45rem 0.9rem;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--rose));
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 2rem 60px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 30%, #e8eaf6 70%, #e0f2f1 100%);
+        }
+        .hero-bg-ornament {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        .orb1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #9b30ff 0%, transparent 70%);
+            top: -15%;
+            right: -8%;
+        }
+        .orb2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #f4d35e 0%, transparent 70%);
+            bottom: -8%;
+            left: -5%;
+        }
+        .orb3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #00a995 0%, transparent 70%);
+            top: 50%;
+            left: 60%;
+        }
+        .hero-content {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #ffd700, #ffb300);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            width: fit-content;
+            letter-spacing: -0.1px;
+            box-shadow: 0 4px 12px rgba(255, 179, 0, 0.3);
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff;
+            animation: pulse-dot 1.8s infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+        }
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+        }
+        .hero-name .highlight {
+            color: #6a0dad;
+            position: relative;
+        }
+        .hero-name .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #9b30ff, #e6b422);
+            border-radius: 3px;
+            z-index: -1;
+        }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: #4a3a5e;
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 460px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .hero-stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 0.9rem 1.3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            min-width: 80px;
+        }
+        .hero-stat .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+        .hero-stat .number.gold-num {
+            color: #e6b422;
+        }
+        .hero-stat .number.silver-num {
+            color: #8c92ac;
+        }
+        .hero-stat .label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-photo-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(106, 13, 173, 0.25);
+            border: 5px solid #fff;
+            background: linear-gradient(145deg, #e5d9f2, #fce4ec);
+            z-index: 2;
+        }
+        .hero-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-photo-container .fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8def5, #fde8f3);
+            color: #7a5f8c;
+            font-size: 0.85rem;
+            text-align: center;
+            gap: 0.5rem;
+        }
+        .hero-orb-ring {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 2px dashed rgba(230, 180, 34, 0.4);
+            animation: spin-slow 30s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Sections ── */
+        .section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+            margin-bottom: 0.8rem;
+        }
+        .section-divider {
+            width: 50px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--primary-light));
+            margin: 0 auto 1rem;
+        }
+
+        /* ── About ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .about-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+        .interest-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.2rem;
+        }
+        .interest-tag {
+            background: var(--primary-pale);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .interest-tag:hover {
+            background: #d9c8f7;
+            transform: translateY(-1px);
+        }
+        .interest-tag.python {
+            background: #e0f7f4;
+            color: #007f6e;
+        }
+        .about-highlight-box {
+            background: linear-gradient(135deg, var(--gold-pale), #fffdf7);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1.5rem;
+            font-style: italic;
+            color: #5c3d0a;
+            font-weight: 500;
+        }
+
+        /* ── Timeline ── */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--gold), var(--primary-light), var(--accent-light));
+            border-radius: 2px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: var(--transition);
+        }
+        .timeline-item:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 22px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 6px rgba(106, 13, 173, 0.25);
+        }
+        .timeline-badge {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.25rem 0.7rem;
+            border-radius: 14px;
+            margin-bottom: 0.5rem;
+        }
+        .badge-gold {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .badge-silver {
+            background: #e9ecef;
+            color: #495057;
+        }
+        .badge-bronze {
+            background: #fde2d0;
+            color: #7b4b2e;
+        }
+        .badge-default {
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        /* ── Certificates ── */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .certificate-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .certificate-card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+            border-color: var(--gold-light);
+        }
+        .cert-medal-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            z-index: 3;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            color: #fff;
+            font-size: 1.2rem;
+        }
+        .medal-gold-icon {
+            background: linear-gradient(135deg, #f4d35e, #e6b422);
+        }
+        .medal-silver-icon {
+            background: linear-gradient(135deg, #b0b5c6, #8c92ac);
+        }
+        .medal-bronze-icon {
+            background: linear-gradient(135deg, #e6a96f, #cd7f32);
+        }
+        .btn-view-cert {
+            display: inline-block;
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            cursor: pointer;
+            background: none;
+            border: 1px solid var(--primary-light);
+            padding: 0.35rem 0.9rem;
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+        .btn-view-cert:hover {
+            background: var(--primary-pale);
+        }
+        .cert-img-container {
+            height: 200px;
+            background: #f5f2ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cert-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;    /* <-- changed from cover to contain */
+            background: #f5f2ed;
+        }
+        .cert-img-container .cert-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: #7a5f8c;
+            background: #f5f2ed;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .cert-info {
+            padding: 1.2rem;
+        }
+        .cert-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ── Mayor ── */
+        .mayor-section {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        .mayor-photo-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .mayor-photo-container img {
+            width: 100%;
+            display: block;
+        }
+        .mayor-photo-container .mayor-fallback {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #e8def5, #fde8f3);
+            color: #7a5f8c;
+            border-radius: var(--radius);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Deep Dive ── */
+        .deep-dive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .deep-dive-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .deep-dive-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        /* ── Contact ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            color: var(--text);
+        }
+        .contact-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .contact-icon {
+            font-size: 2rem;
+        }
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #1a103c, #2d1b4e);
+            color: #ddd;
+        }
+        .footer .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #f4d35e;
+        }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.35s;
+            z-index: 9999;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-box {
+            background: #fff;
+            border-radius: 20px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 85vh;
+            overflow: auto;
+            padding: 1.5rem;
+            position: relative;
+        }
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .modal-box img {
+            width: 100%;
+            border-radius: 14px;
+            margin-top: 0.5rem;
+            max-height: 70vh;
+            object-fit: contain;
+            background: #f5f2ed;
+        }
+        .modal-box h4 {
+            font-family: 'Playfair Display', serif;
+            margin-top: 0.5rem;
+        }
+        .modal-box p {
+            color: #4a3a5e;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text {
+                align-items: center;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .mayor-section {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 248, 245, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 1rem 2rem;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow-lg);
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .certificates-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .hero-photo-container {
+                width: 220px;
+                height: 220px;
+            }
+            .hero-orb-ring {
+                width: 250px;
+                height: 250px;
+            }
+            .section {
+                padding: 60px 1rem;
+            }
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            .deep-dive-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline {
+                padding-left: 28px;
+            }
+            .timeline-item {
+                padding: 1rem 1.2rem;
+            }
+            .timeline-item::before {
+                left: -27px;
+                width: 12px;
+                height: 12px;
+            }
+            .timeline::before {
+                left: 10px;
+            }
+        }
+
+        /* ── Utility ── */
+        .official-badge {
+            display: inline-block;
+            background: var(--primary-pale);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">✦ <span>Christina Paulos</span></a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#mayor">Memorable Opportunity</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-ornament orb1"></div>
+        <div class="hero-bg-ornament orb2"></div>
+        <div class="hero-bg-ornament orb3"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge"><span class="dot"></span> Highschool Student at LCCS in Addis Ababa</div>
+                <h1 class="hero-name">Hello , I'm <span class="highlight">Christina Paulos</span></h1>
+                <p class="hero-subtitle">A passionate STEM enthusiast deeply in love with <strong>Cryptography</strong>, <strong>Gematria</strong>, and building technology that makes a difference.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat"><div class="number gold-num">2×</div><div class="label">Gold Medals (ICT)</div></div>
+                    <div class="hero-stat"><div class="number silver-num">1×</div><div class="label">Silver (Physics)</div></div>
+                    <div class="hero-stat"><div class="number">3rd</div><div class="label">NASA Space Apps</div></div>
+                    <div class="hero-stat"><div class="number">7+</div><div class="label">Major Awards</div></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-orb-ring"></div>
+                <div class="hero-photo-container">
+                    <img src="me.jpeg" alt="Christina Paulos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="fallback" style="display:none;">
+                        <span>📸 Christina Paulos</span>
+                        <span style="font-size:0.7rem;">me.jpeg not found</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section class="section" id="about">
+        <div class="section-header"><div class="section-label">About Me</div><h2 class="section-title">The Story Behind the Medals</h2><div class="section-divider"></div></div>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>🎓 Quick Bio</h3>
+                <p>I'm Christina Paulos, a High school student from Lideta Catholic Cathedral School in Addis Ababa. My world revolves around unraveling complex problems — from designing cryptographic algorithms to building embedded system tools, all while exploring the numerical mysteries of <strong>Geez Gematria</strong>.</p>
+                <div class="interest-tags">
+                    <span class="interest-tag">🔐 Cryptography</span>
+                    <span class="interest-tag">🔢 Gematria</span>
+                    <span class="interest-tag python">🐍 Python</span>
+                    <span class="interest-tag">🌐 Web Dev</span>
+                    <span class="interest-tag">🛡️ Cyber Security</span>
+                    <span class="interest-tag">🌤️ Embedded Systems</span>
+                    <span class="interest-tag">🌍 Astronomy</span>
+                </div>
+                <div class="about-highlight-box">✨ "My deepest fascination lies in <strong>Cryptography and Gematria</strong> — where ancient wisdom meets modern code."</div>
+            </div>
+            <div class="about-card">
+                <h3>📚 Current Learning</h3>
+                <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.8rem;">
+                    <li>🔭 Astronomy lessons from <em>Cassiopeia (ET Andromeda) and Ethiopian Space Kids Club @ SSGI</em></li>
+                    <li>📜 Geez Language &amp; Gematria studies <em>Cassiopeia (ET Andromeda)</em></li>
+                    <li>🔐 Advanced Cryptography research and algorithm development</li>
+                    <li>🐍 Python for data analysis &amp; automation</li>
+                    <li>🤖 Artificial Intelligence Development</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ACHIEVEMENTS ═══ -->
+    <section class="section" id="achievements" style="background:linear-gradient(180deg, #fff5ec 0%, #fdf6f0 100%); max-width:100%;">
+        <div style="max-width:1200px;margin:0 auto;padding:0 2rem;">
+            <div class="section-header"><div class="section-label">Achievements</div><h2 class="section-title">A Trail of Excellence</h2><div class="section-divider"></div></div>
+            <div class="timeline">
+                <div class="timeline-item gold"><span class="timeline-badge badge-gold">🏅 Gold Medal</span><h4>Addis Ababa Students Science Fair — ICT (2016 E.C)</h4><p>Cryptographic project, first of two consecutive gold medals.</p></div>
+                <div class="timeline-item gold"><span class="timeline-badge badge-gold">🏅 Gold Medal</span><h4>Addis Ababa Students Science Fair — ICT (2017 E.C)</h4><p>Cryptographic project on symmetric Cryptography, second successive gold.</p></div>
+                <div class="timeline-item silver"><span class="timeline-badge badge-silver">🥈 Silver Medal</span><h4>Addis Ababa Students Science Fair — Physics (2018 E.C)</h4><p>Embedded system weather station.</p></div>
+                <div class="timeline-item gold"><span class="timeline-badge badge-gold">🏆 1<sup>st</sup> level Winner</span><h4>Addis Ababa Youth Festival Innovation Competition</h4><p>Cyber security teaching &amp; personal privacy tools.</p></div>
+                <div class="timeline-item bronze"><span class="timeline-badge badge-bronze">🥉 3rd Place</span><h4>NASA Space Apps Challenge</h4><p>Team award, local Addis Ababa event.</p></div>
+                <div class="timeline-item"><span class="timeline-badge badge-default">🧮 Medalist</span><h4>2024 MY SOROBAN Nationwide Math Competition</h4></div>
+                <div class="timeline-item"><span class="timeline-badge badge-default">🔐 INSA Summer Camp 3rd Batch</span><h4>Level up my tech skill and improve my cryptography knowledge and connect with different professionals and mentors and build File encryption and decryption system</h4></div>
+                <div class="timeline-item"><span class="timeline-badge badge-default">🛰️ ESKC (SSGI) Summer Program</span><h4>Took basic Astronomy and Spacial technology related courses and develop my own Radio jammer project</h4></div>
+                <div class="timeline-item"><span class="timeline-badge badge-default">🌍 STEM Power International Mentorship</span><h4>Climate and City agriculture tech project</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CERTIFICATES ═══ -->
+    <section class="section" id="certificates">
+        <div class="section-header"><div class="section-label">Certificates</div><h2 class="section-title">Special &amp; Unique Awards</h2><div class="section-divider"></div></div>
+        <div class="certificates-grid" id="certificatesContainer">
+            <!-- Certificate 1: Gold ICT Year 1 -->
+            <div class="certificate-card" data-title="Gold Medal ICT Year 1" data-desc="Addis Ababa Science Fair · Cryptographic Project">
+                <div class="cert-img-container">
+                    <img src="Cert_1.jpeg" alt="Gold Medal ICT Year 1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="cert-fallback" style="display:none;">
+                        <span>📜 Gold Medal ICT Year 1</span>
+                        <span style="font-size:0.7rem;color:#999;">Cert_1.jpeg not found</span>
+                    </div>
+                    <div class="cert-medal-icon medal-gold-icon">🥇</div>
+                </div>
+                <div class="cert-info">
+                    <h4>Gold Medal ICT Year 1</h4>
+                    <div class="cert-meta">Addis Ababa Science Fair · Cryptographic Project</div>
+                    <button class="btn-view-cert">🔍 View</button>
+                </div>
+            </div>
+
+            <!-- Certificate 2: NASA Space Apps -->
+            <div class="certificate-card" data-title="NASA Space Apps Challenge" data-desc="3rd Place · Local Addis Ababa Event">
+                <div class="cert-img-container">
+                    <img src="162ED917-CDEB-45E5-9958-CED2172C7443.png" alt="NASA Space Apps" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="cert-fallback" style="display:none;">
+                        <span>🚀 NASA Space Apps</span>
+                        <span style="font-size:0.7rem;color:#999;">162ED917-CDEB-45E5-9958-CED2172C7443.png not found</span>
+                    </div>
+                    <div class="cert-medal-icon medal-bronze-icon">🥉</div>
+                </div>
+                <div class="cert-info">
+                    <h4>NASA Space Apps Challenge</h4>
+                    <div class="cert-meta">3rd Place · Local Addis Ababa Event</div>
+                    <button class="btn-view-cert">🔍 View</button>
+                </div>
+            </div>
+
+            <!-- Certificate 3: Youth Festival Winner -->
+            <div class="certificate-card" data-title="Youth Festival Winner" data-desc="Cyber Security Teaching &amp; Privacy Tools">
+                <div class="cert-img-container">
+                    <img src="Cert_4.jpeg" alt="Youth Festival Winner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="cert-fallback" style="display:none;">
+                        <span>🏆 Youth Festival Winner</span>
+                        <span style="font-size:0.7rem;color:#999;">Cert_4.jpeg not found</span>
+                    </div>
+                    <div class="cert-medal-icon medal-gold-icon">🥇</div>
+                </div>
+                <div class="cert-info">
+                    <h4>Youth Festival Winner</h4>
+                    <div class="cert-meta">Cyber Security Teaching &amp; Privacy Tools</div>
+                    <button class="btn-view-cert">🔍 View</button>
+                </div>
+            </div>
+
+            <!-- Certificate 4: Gold ICT Year 2 -->
+            <div class="certificate-card" data-title="Gold Medal ICT Year 2" data-desc="Advanced Cryptography · 2nd consecutive gold">
+                <div class="cert-img-container">
+                    <img src="Cert_2.jpeg" alt="Gold Medal ICT Year 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="cert-fallback" style="display:none;">
+                        <span>🏅 Gold Medal ICT Year 2</span>
+                        <span style="font-size:0.7rem;color:#999;">Cert_2.jpeg not found</span>
+                    </div>
+                    <div class="cert-medal-icon medal-gold-icon">🥇</div>
+                </div>
+                <div class="cert-info">
+                    <h4>Gold Medal ICT Year 2</h4>
+                    <div class="cert-meta">Advanced Cryptography · 2nd consecutive gold</div>
+                    <button class="btn-view-cert">🔍 View</button>
+                </div>
+            </div>
+
+            <!-- Certificate 5: Silver Physics -->
+            <div class="certificate-card" data-title="Silver Medal Physics" data-desc="Embedded System Weather Station">
+                <div class="cert-img-container">
+                    <img src="Cert_3.jpeg" alt="Silver Medal Physics" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="cert-fallback" style="display:none;">
+                        <span>🥈 Silver Medal Physics</span>
+                        <span style="font-size:0.7rem;color:#999;">Cert_3.jpeg not found</span>
+                    </div>
+                    <div class="cert-medal-icon medal-silver-icon">🥈</div>
+                </div>
+                <div class="cert-info">
+                    <h4>Silver Medal Physics</h4>
+                    <div class="cert-meta">Embedded System Weather Station</div>
+                    <button class="btn-view-cert">🔍 View</button>
+                </div>
+            </div>
+
+            <!-- Certificate 6: SOROBAN -->
+            <div class="certificate-card" data-title="SOROBAN Math Medalist" data-desc="2024 MY Nationwide Competition">
+                <div class="cert-img-container">
+                    <img src="Cert_5.jpeg" alt="SOROBAN Math Medalist" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                    <div class="cert-fallback" style="display:none;">
+                        <span>🧮 SOROBAN Math Medalist</span>
+                        <span style="font-size:0.7rem;color:#999;">Cert_5.jpeg not found</span>
+                    </div>
+                    <div class="cert-medal-icon medal-bronze-icon">🥉</div>
+                </div>
+                <div class="cert-info">
+                    <h4>SOROBAN Math Medalist</h4>
+                    <div class="cert-meta">2024 MY Nationwide Competition</div>
+                    <button class="btn-view-cert">🔍 View</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ MAYOR ═══ -->
+    <section class="section" id="mayor">
+        <div class="section-header"><div class="section-label">Special Moment</div><h2 class="section-title">With the Mayor of Addis Ababa</h2><div class="section-divider"></div></div>
+        <div class="mayor-section">
+            <div class="mayor-photo-container">
+                <img src="Mayor.jpeg" alt="With Mayor Adanech Abebi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                <div class="mayor-fallback" style="display:none;">
+                    <span style="font-size:3rem;">🏛️</span>
+                    <span style="font-weight:600;margin-top:0.5rem;">Mayor Adanech Abebi</span>
+                    <span style="font-size:0.85rem;color:#999;">Mayor.jpeg not found</span>
+                </div>
+            </div>
+            <div class="mayor-info">
+                <span class="official-badge">🏛️ Official Recognition</span>
+                <h3>A Proud Moment</h3>
+                <p>Honored to be recognized by the Education office of Addis Ababa for my contributions to science and technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SKILLS ═══ -->
+    <section class="section" id="skills">
+        <div class="section-header"><div class="section-label">Deep Dive</div><h2 class="section-title">Passions &amp; Skills</h2><div class="section-divider"></div></div>
+        <div class="deep-dive-grid">
+            <div class="deep-dive-card"><h4>🔐 Cryptography</h4><p>Two gold medals prove my dedication. I explore encryption algorithms, zero-knowledge proofs, and quantum-resistant methods.</p></div>
+            <div class="deep-dive-card"><h4>🔢 Gematria</h4><p>Deep study of numerical patterns in Geez script, bridging ancient wisdom with modern mathematics.</p></div>
+            <div class="deep-dive-card"><h4>🐍 Python</h4><p>My go-to language for data analysis, automation, and building small tools. I use Python to prototype cryptographic ideas and analyze Gematria patterns.</p></div>
+            <div class="deep-dive-card"><h4>🌐 Web Development</h4><p>Web-Developer of Math Club (7th batch). I build with HTML, CSS, JavaScript, and Flask.</p></div>
+            <div class="deep-dive-card"><h4>🛡️ Cyber Security</h4><p>Youth Festival winner for teaching privacy tools. Passionate about digital safety awareness.</p></div>
+            <div class="deep-dive-card"><h4>🌌 Astronomy</h4><p>Online lessons from Cassiopeia (ET Andromeda) — exploring the cosmos fuels my curiosity.</p></div>
+            <div class="deep-dive-card"><h4>🛰️ Embedded Development</h4><p>One silver medal. I build local problem solvers and C-2/3 tools using Arduino, Raspberry Pi.</p></div>
+        </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section class="section" id="contact">
+        <div class="section-header"><div class="section-label">Get In Touch</div><h2 class="section-title">Let's Connect</h2><div class="section-divider"></div></div>
+        <div class="contact-grid">
+            <div class="contact-card"><div class="contact-icon">📞</div><div><strong>Phone</strong><br />+251-944-068-620</div></div>
+            <div class="contact-card"><div class="contact-icon">✈️</div><div><strong>Telegram</strong><br /><a href="https://t.me/As5Ge" target="_blank">https://t.me/As5Ge</a></div></div>
+            <div class="contact-card"><div class="contact-icon">📷</div><div><strong>Instagram</strong><br /><a href="https://instagram.com/Cosmic_cipher_9" target="_blank" style="color:var(--rose);">@Cosmic_cipher_9</a></div></div>
+            <div class="contact-card"><div class="contact-icon">🐙</div><div><strong>GitHub</strong><br /><a href="https://github.com/christina-paulos" target="_blank" style="color:var(--navy);">christina-paulos</a></div></div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <div class="footer">
+        <div class="quote">"Bridging ancient Gematria with tomorrow's cryptography — that's where I thrive."</div>
+        <p>📍 Addis Ababa, Ethiopia · Grade 10 · Christina Paulos</p>
+        <p style="margin-top:0.5rem;">🏅 2 × Gold (ICT) · 🥈 Silver (Physics) · 🏆 Youth Festival Winner · 🚀 NASA Space Apps 3rd</p>
+    </div>
+
+    <!-- ═══ MODAL ═══ -->
+    <div class="modal-overlay" id="imageModal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">✕</button>
+            <img id="modalImage" src="" alt="Certificate" />
+            <h4 id="modalTitle"></h4>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <!-- ═══ SCRIPTS ═══ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ── Mobile Menu ──
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            menuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('mobile-open');
+                menuBtn.textContent = navLinks.classList.contains('mobile-open') ? '✕' : '☰';
+            });
+
+            // ── Navbar scroll ──
+            window.addEventListener('scroll', function() {
+                document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+            });
+
+            // ── Modal functionality for certificates ──
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalClose = document.getElementById('modalClose');
+
+            document.querySelectorAll('.certificate-card').forEach(function(card) {
+                const img = card.querySelector('.cert-img-container img');
+                const title = card.dataset.title || card.querySelector('.cert-info h4').textContent;
+                const desc = card.dataset.desc || card.querySelector('.cert-meta').textContent;
+                const viewBtn = card.querySelector('.btn-view-cert');
+
+                function openModal() {
+                    if (img && img.src && img.style.display !== 'none') {
+                        modalImg.src = img.src;
+                    } else {
+                        // Fallback: show a placeholder
+                        modalImg.src = '';
+                        modalImg.alt = 'No image available';
+                        modalImg.style.display = 'none';
+                        // show a fallback message
+                        const fallbackMsg = document.createElement('p');
+                        fallbackMsg.textContent = '📄 Certificate image not available.';
+                        fallbackMsg.style.color = '#6b5b7a';
+                        fallbackMsg.style.fontStyle = 'italic';
+                        // Remove previous fallback if any
+                        const old = modalImg.nextElementSibling;
+                        if (old && old.tagName === 'P' && old.style.fontStyle === 'italic') {
+                            old.remove();
+                        }
+                        modalImg.after(fallbackMsg);
+                    }
+                    modalTitle.textContent = title;
+                    modalDesc.textContent = desc;
+                    modal.classList.add('active');
+                }
+
+                viewBtn.addEventListener('click', function(e) { e.stopPropagation();
+                    openModal(); });
+                card.addEventListener('click', openModal);
+            });
+
+            // ── Modal close ──
+            modalClose.addEventListener('click', function() {
+                modal.classList.remove('active');
+                // clean up any fallback message
+                const fallback = modalImg.nextElementSibling;
+                if (fallback && fallback.tagName === 'P' && fallback.style.fontStyle === 'italic') {
+                    fallback.remove();
+                }
+                modalImg.style.display = 'block';
+            });
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    modal.classList.remove('active');
+                    const fallback = modalImg.nextElementSibling;
+                    if (fallback && fallback.tagName === 'P' && fallback.style.fontStyle === 'italic') {
+                        fallback.remove();
+                    }
+                    modalImg.style.display = 'block';
+                }
+            });
+
+            // ── Nav links active state ──
+            const navAnchors = document.querySelectorAll('.nav-links a');
+            navAnchors.forEach(function(a) {
+                a.addEventListener('click', function() {
+                    navAnchors.forEach(function(el) { el.classList.remove('active'); });
+                    this.classList.add('active');
+                    if (navLinks.classList.contains('mobile-open')) {
+                        navLinks.classList.remove('mobile-open');
+                        menuBtn.textContent = '☰';
+                    }
+                });
+            });
+
+            // ── Intersection Observer for nav highlight ──
+            const sections = document.querySelectorAll('section[id]');
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navAnchors.forEach(function(a) {
+                            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+            sections.forEach(function(s) { observer.observe(s); });
+
+        })();
+    </script>
+
+</body>
+</html>
